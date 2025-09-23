@@ -48,4 +48,8 @@ EXPOSE 3000
 ENV PORT 3000
 ENV HOSTNAME "0.0.0.0"
 
-CMD ["node", "server.js"]
+# Copy startup script
+COPY --chown=nextjs:nodejs scripts/start-production.sh ./start-production.sh
+RUN chmod +x ./start-production.sh
+
+CMD ["./start-production.sh"]
