@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/shared/ui/button'
-import { Input } from '@/shared/ui/input'
-import { Textarea } from '@/shared/ui/textarea'
-import { Label } from '@/shared/ui/label'
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card'
+import { Button } from '../../../shared/ui/button'
+import { Input } from '../../../shared/ui/input'
+import { Textarea } from '../../../shared/ui/textarea'
+import { Label } from '../../../shared/ui/label'
+import { Card, CardContent, CardHeader, CardTitle } from '../../../shared/ui/card'
 
 export function CreatePostForm() {
   const [title, setTitle] = useState('')

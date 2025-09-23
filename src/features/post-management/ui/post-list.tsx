@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Button } from '@/shared/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card'
+import { Button } from '../../../shared/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '../../../shared/ui/card'
 import { Trash2 } from 'lucide-react'
-import type { Post } from '@/entities/post/model/types'
+import type { Post } from '../../../entities/post/model/types'
 
 export function PostList() {
   const [posts, setPosts] = useState<Post[]>([])

@@ -1,5 +1,5 @@
-import { PostList } from '@/features/post-management/ui/post-list'
-import { CreatePostForm } from '@/features/post-management/ui/create-post-form'
+import { PostList } from '../features/post-management/ui/post-list'
+import { CreatePostForm } from '../features/post-management/ui/create-post-form'
 
 export default function Home() {
   return (

@@ -1,4 +1,4 @@
-import { prisma } from '@/shared/lib/prisma'
+import { prisma } from '../../../shared/lib/prisma'
 import type { CreatePostData, UpdatePostData, Post } from '../model/types'
 
 export class PostService {

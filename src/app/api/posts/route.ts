@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { PostService } from '@/entities/post/api/post-service'
+import { PostService } from '../../../entities/post/api/post-service'
 
 export async function GET() {
   try {
