@@ -1,14 +1,15 @@
-export enum TransactionType {
-  DEPOSIT = 'DEPOSIT',
-  WITHDRAWAL = 'WITHDRAWAL'
-}
+import { TransactionType as PrismaTransactionType } from '@prisma/client'
+
+export const TransactionType = PrismaTransactionType
+
+export type TransactionType = PrismaTransactionType
 
 export interface SavingsGoal {
   id: string
   name: string
   targetAmount: number
   currentAmount: number
-  deadline?: Date
+  deadline?: Date | null
   createdAt: Date
   updatedAt: Date
   transactions?: SavingsTransaction[]
@@ -18,7 +19,7 @@ export interface SavingsTransaction {
   id: string
   amount: number
   type: TransactionType
-  description?: string
+  description?: string | null
   savingsGoalId: string
   date: Date
   createdAt: Date

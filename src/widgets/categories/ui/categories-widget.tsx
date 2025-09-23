@@ -203,7 +203,7 @@ export function CategoriesWidget({ month, year, onCategoriesUpdate }: Categories
                 <select
                   id="type"
                   value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value as CategoryType })}
+                  onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
                   className="w-full px-3 py-2 border rounded-md"
                 >
                   <option value={CategoryType.VARIABLE}>Переменная</option>
