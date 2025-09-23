@@ -1,7 +1,8 @@
-export enum CategoryType {
-  FIXED = 'FIXED',
-  VARIABLE = 'VARIABLE'
-}
+import { CategoryType as PrismaCategoryType } from '@prisma/client'
+
+export const CategoryType = PrismaCategoryType
+
+export type CategoryType = PrismaCategoryType
 
 export interface Category {
   id: string
