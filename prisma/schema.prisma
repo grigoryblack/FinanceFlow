@@ -10,13 +10,84 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Post {
+model Budget {
   id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
+  income    Decimal  @db.Decimal(10, 2)
+  month     Int      // 1-12
+  year      Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("posts")
+  @@unique([month, year])
+  @@map("budgets")
+}
+
+model Category {
+  id          String      @id @default(cuid())
+  name        String
+  color       String      // hex color
+  type        CategoryType
+  amount      Decimal     @db.Decimal(10, 2)
+  isRecurring Boolean     @default(false)
+  month       Int         // 1-12
+  year        Int
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  expenses    Expense[]
+
+  @@map("categories")
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  description String
+  amount      Decimal  @db.Decimal(10, 2)
+  categoryId  String
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@map("expenses")
+}
+
+model SavingsGoal {
+  id          String   @id @default(cuid())
+  name        String
+  targetAmount Decimal @db.Decimal(10, 2)
+  currentAmount Decimal @db.Decimal(10, 2) @default(0)
+  deadline    DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  transactions SavingsTransaction[]
+
+  @@map("savings_goals")
+}
+
+model SavingsTransaction {
+  id            String      @id @default(cuid())
+  amount        Decimal     @db.Decimal(10, 2)
+  type          TransactionType
+  description   String?
+  savingsGoalId String
+  date          DateTime    @default(now())
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  savingsGoal   SavingsGoal @relation(fields: [savingsGoalId], references: [id], onDelete: Cascade)
+
+  @@map("savings_transactions")
+}
+
+enum CategoryType {
+  FIXED
+  VARIABLE
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAWAL
 }

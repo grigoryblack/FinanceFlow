@@ -43,9 +43,9 @@ RUN chown nextjs:nodejs .next
 # Copy Prisma schema
 COPY --from=builder /app/prisma ./prisma
 
-# Install only production dependencies for runtime
+# Install all dependencies for runtime (including Prisma CLI)
 COPY package.json package-lock.json* ./
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci && npm cache clean --force
 
 # Generate Prisma client in production environment
 RUN npx prisma generate
